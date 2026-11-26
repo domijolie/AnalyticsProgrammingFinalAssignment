@@ -42,7 +42,83 @@ ggplot(data = productsOrderItems) + geom_point(mapping = aes(x = product_weight_
 
 corWeightFreightValue = cor.test(productsOrderItems$product_weight_g, productsOrderItems$freight_value, method = "pearson")
 ```
+Task 2 
 
+```{r}
+library(ggplot2)
+library(dplyr)
+library(tidyverse)
+
+
+customers = read.csv("customers.csv")
+orders = read.csv("orders.csv")
+
+orderStatusSummary = orders %>% count(order_status)
+orderStatusSummary
+
+totalOrders = nrow(orders)
+
+orderStatusSummary$percentage = (orderStatusSummary$n / totalOrders)*100
+
+deliveredOrdersPercent = ((sum(orders$order_status == "delivered"))/totalOrders)*100
+
+notDeliveredOrders = sum(orderStatusSummary$percentage) - deliveredOrdersPercent
+
+ggplot(data = orderStatusSummary) +
+  geom_bar(mapping = aes(x = order_status, y = n),
+           stat = "identity") + 
+  labs(
+    title = "Bar Chart of Frequency of Each Order Status",
+    x = "Order Status",
+    y = "Frequency"
+  )
+
+ggplot(data = orderStatusSummary) +
+  geom_bar(mapping = aes(x = order_status, y = n),
+           stat = "identity") + scale_y_log10() +
+  labs(
+    title = "Bar Chart of Frequency of Each Order Status",
+    x = "Order Status",
+    y = "Frequency"
+  )
+
+ggplot(data = orderStatusSummary) +
+  geom_bar(mapping = aes(x = order_status, y = percentage),
+           stat = "identity") + 
+  labs(
+    title = "Bar Chart of Percentage of Each Order Status",
+    x = "Order Status",
+    y = "Percentage"
+  )
+
+
+customersOrders = orders %>%
+  left_join(customers, by = "customer_id")
+
+notDeliveredByState = customersOrders %>%
+  filter(order_status != "delivered") %>%
+  count(customer_state)
+
+totalOrderByState = customersOrders %>%
+  count(customer_state)
+
+notDeliveredByState$percentage=(notDeliveredByState$n/totalOrderByState$n)*100
+
+stateHighestPercentUndeliveredOrders = notDeliveredByState %>%
+  arrange(desc(percentage)) 
+
+stateHighestPercentUndeliveredOrders
+
+ggplot(data = notDeliveredByState) +
+  geom_bar(mapping = aes(x = customer_state, y = percentage),
+           stat = "identity") +
+  labs(
+    title = "Percentage of Orders Not Delivered by Customer State",
+    x = "Customer State",
+    y = "Orders Not Delivered (%)"
+  ) 
+
+```
 ## Including Plots
 
 You can also embed plots, for example:
