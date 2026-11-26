@@ -15,7 +15,7 @@ This is an R Markdown document. Markdown is a simple formatting syntax for autho
 
 When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
 
-Task 1
+#Task 1
 ```{r}
 library(dplyr)
 library(ggplot2)
@@ -34,10 +34,10 @@ medianPrice = median(orderItems$price)
 ggplot(data = frequencyPrice) + geom_histogram(mapping = aes(x = price), binwidth = 100, na.rm = TRUE) + labs(title = "Histogram of Item Price", x = "Item Price", y = "Frequency")
 ```
 
-**Analysis:**
+#Analysis:
 The `order_items.csv` dataset, specifically the column that shows prices of items sold is a quantitative data which shows different item prices and their frequency. The histogram shows a distribution that is positively skewed to the right which means that most items are sold at lower prices, but there are some outliers of items that are sold at much higher prices.
 
-**Findings:**
+#Findings:
 This is confirmed by calculating the mean and the median price, which is respectively about 120.65 and 74.99. This supports the analysis of the histogram being positively skewed as the mean is higher than the median, because higher item prices increase the average price. 
 
 ```{r}
@@ -53,18 +53,16 @@ ggplot(data = productsOrderItems) + geom_point(mapping = aes(x = product_weight_
   geom_smooth(
     mapping = aes(x = product_weight_g, y = freight_value), method = "lm", na.rm = TRUE) + labs(title = "Scatter Plot of Product Weight vs Freight Value", x = "Product Weight", y = "Freight Value")
 ```
-**Analysis:**
+#Analysis:
 
 Product weight from `products.csv` and the freight value from `order_items.csv` are analysed together by joining the datasets through column `product_id`which are both quantitative data. The relationship between these two variables is shown through the use of a scatter plot which shows relationship between freight value to product weight. A linear regression line is also added to identify the overall trend of the two variables which is also verified by the Pearson correlation coefficient, which is approximately 0.6104 which shows a moderately strong positive correlation.
 
-**Findings:**
+#Findings:
 The scatter plot shows that heavier products generally tend to have higher freight values, shown through the increasing trend of the regression line. However, the data points are not closely aligned with the regression line, meaning that the relationship between weight and freight value is not perfectly linear. 
 
 There are also several outliers, shown by products that have unusually high freight values compared to others with similar weights, suggesting that there are other factors may also affect freight value. The positive correlation means that product weight and freight value tend to increase together, although product weight is not the only factor affecting freight value.
 
-
-Task 2 
-
+#Task 2
 ```{r}
 library(ggplot2)
 library(dplyr)
@@ -193,4 +191,89 @@ ggplot(data=payments) + geom_boxplot(mapping = aes(x=payment_type, y=payment_val
     y = "Payment Value ($)"
   )
 
+```
+
+#Bonus sellers.csv
+```{r}
+sellers = read.csv("sellers.csv")
+
+sellersByState = sellers %>% count(seller_state)
+
+totalSellers = sum(sellersByState$n)
+
+sellersByStatePercent=(sellersByStaten / totalSellers) * 100
+
+sellersByState$n
+
+sellersByState$Percent
+
+head(sellersByState, 10)
+```
+
+```{r bar chart}
+ggplot(data = sellersByState) +
+  geom_bar(mapping = aes(x = seller_state, y = n), stat = "identity") +
+  labs(
+    title = "Number of Sellers in Different States",
+    x = "Seller State",
+    y = "Frequency"
+  )
+```
+
+```{r bar chart}
+ggplot(data = sellersByState) +
+  geom_bar(mapping = aes(x = seller_state, y = Percent), stat = "identity") +
+  labs(
+    title = "Percentage of Sellers in Different States",
+    x = "Seller State",
+    y = "Percentage (%)"
+  )
+```
+
+#Bonus geolocation.csv
+```{r}
+geolocation = read.csv("geolocation.csv")
+sellers = read.csv("sellers.csv")
+
+geoAverage = geolocation %>%
+  group_by(geolocation_zip_code_prefix) %>%
+  summarise(
+    avgLatitude = mean(geolocation_lat, na.rm = TRUE),
+    avgLongitude = mean(geolocation_lng, na.rm = TRUE)
+  )
+
+head(geoAverage)
+```
+
+```{r}
+ggplot(data = geoAverage) +
+  geom_point(mapping = aes(x = avgLongitude, y = avgLatitude)) +
+  labs(
+    title = "Geographical Distribution of Zip Code Prefixes",
+    x = "Longitude",
+    y = "Latitude"
+  )
+```
+
+```{r}
+sellersGeo = sellers %>%
+  left_join(
+    geoAverage,
+    by = c("seller_zip_code_prefix" = "geolocation_zip_code_prefix")
+  )
+
+head(sellersGeo)
+```
+
+```{r}
+ggplot(data = sellersGeo) +
+  geom_point(
+    mapping = aes(x = avgLongitude, y = avgLatitude),
+    alpha = 0.5
+  ) +
+  labs(
+    title = "Geographical Distribution of Sellers",
+    x = "Longitude",
+    y = "Latitude"
+  )
 ```
