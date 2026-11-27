@@ -33,12 +33,9 @@ medianPrice = median(orderItems$price)
 ```{r histogram}
 ggplot(data = frequencyPrice) + geom_histogram(mapping = aes(x = price), binwidth = 100, na.rm = TRUE) + labs(title = "Histogram of Item Price", x = "Item Price", y = "Frequency")
 ```
-
-#Analysis:
 The `order_items.csv` dataset, specifically the column that shows prices of items sold is a quantitative data which shows different item prices and their frequency. The histogram shows a distribution that is positively skewed to the right which means that most items are sold at lower prices, but there are some outliers of items that are sold at much higher prices.
 
-#Findings:
-This is confirmed by calculating the mean and the median price, which is respectively about 120.65 and 74.99. This supports the analysis of the histogram being positively skewed as the mean is higher than the median, because higher item prices increase the average price. 
+This trend is confirmed by the mean and the median price calculation , which is respectively about 120.65 and 74.99. This supports the analysis of the histogram being positively skewed as the mean is higher than the median, because higher item prices increase the average price. 
 
 ```{r}
 productsOrderItems = orderItems %>% inner_join(products, by = "product_id")
@@ -53,11 +50,9 @@ ggplot(data = productsOrderItems) + geom_point(mapping = aes(x = product_weight_
   geom_smooth(
     mapping = aes(x = product_weight_g, y = freight_value), method = "lm", na.rm = TRUE) + labs(title = "Scatter Plot of Product Weight vs Freight Value", x = "Product Weight", y = "Freight Value")
 ```
-#Analysis:
 
 Product weight from `products.csv` and the freight value from `order_items.csv` are analysed together by joining the datasets through column `product_id`which are both quantitative data. The relationship between these two variables is shown through the use of a scatter plot which shows relationship between freight value to product weight. A linear regression line is also added to identify the overall trend of the two variables which is also verified by the Pearson correlation coefficient, which is approximately 0.6104 which shows a moderately strong positive correlation.
 
-#Findings:
 The scatter plot shows that heavier products generally tend to have higher freight values, shown through the increasing trend of the regression line. However, the data points are not closely aligned with the regression line, meaning that the relationship between weight and freight value is not perfectly linear. 
 
 There are also several outliers, shown by products that have unusually high freight values compared to others with similar weights, suggesting that there are other factors may also affect freight value. The positive correlation means that product weight and freight value tend to increase together, although product weight is not the only factor affecting freight value.
@@ -82,7 +77,12 @@ orderStatusSummary$percentage = (orderStatusSummary$n / totalOrders)*100
 deliveredOrdersPercent = ((sum(orders$order_status == "delivered"))/totalOrders)*100
 
 notDeliveredOrders = sum(orderStatusSummary$percentage) - deliveredOrdersPercent
+
+orderStatusSummary
+deliveredOrdersPercent
+notDeliveredOrders
 ```
+This data set shows 
 
 ```{r bar chart}
 ggplot(data = orderStatusSummary) +
@@ -121,19 +121,36 @@ ggplot(data = orderStatusSummary) +
 customersOrders = orders %>%
   left_join(customers, by = "customer_id")
 
-notDeliveredByState = customersOrders %>%
-  filter(order_status != "delivered") %>%
+deliveredByState = customersOrders %>%
+  filter(order_status == "delivered") %>%
   count(customer_state)
 
 totalOrderByState = customersOrders %>%
   count(customer_state)
 
-notDeliveredByState$percentage=(notDeliveredByState$n/totalOrderByState$n)*100
+
+deliveredByState$yes_percentage=(deliveredByState$n/totalOrderByState$n)*100
+deliveredByState$no_percentage=100-deliveredByState$yes_percentage
+deliveredByState$no_percentage
 
 stateHighestPercentUndeliveredOrders = notDeliveredByState %>%
   arrange(desc(percentage)) 
 
+deliveredByState$totalOrders = totalOrderByState$n
+
 stateHighestPercentUndeliveredOrders
+
+
+deliveredByState
+
+ggplot(data = deliveredByState) +
+  geom_bar(mapping = aes(x = customer_state, y = no_percentage),
+           stat = "identity") +
+  labs(
+    title = "Percentage of Orders Not Delivered by Customer State",
+    x = "Customer State",
+    y = "Orders Not Delivered (%)"
+  ) 
 ```
 
 ```{r bar chart}
@@ -145,6 +162,10 @@ ggplot(data = notDeliveredByState) +
     x = "Customer State",
     y = "Orders Not Delivered (%)"
   ) 
+```
+
+```{r}
+
 ```
 Task 3
 ```{r}
