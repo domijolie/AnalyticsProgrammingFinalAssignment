@@ -2,299 +2,197 @@
 title: "Final Assignment Analytics Programming"
 author: "Dominique Jolie Limanto"
 date: "2026-11-26"
-output: html_document
+output:
+  word_document: default
+  pdf_document: default
+  html_document: default
 ---
 
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = TRUE)
 ```
 
-## R Markdown
-
-This is an R Markdown document. Markdown is a simple formatting syntax for authoring HTML, PDF, and MS Word documents. For more details on using R Markdown see <http://rmarkdown.rstudio.com>.
-
-When you click the **Knit** button a document will be generated that includes both content as well as the output of any embedded R code chunks within the document. You can embed an R code chunk like this:
-
-#Task 1
 ```{r}
-library(dplyr)
+# Import libraries
 library(ggplot2)
+library(dplyr)
 library(tidyverse)
+```
 
+# Task 1
+```{r}
+#Import dataset for Task 1
 orderItems = read.csv("order_items.csv")
 products = read.csv("products.csv")
 
+# Frequency of each price for items
 frequencyPrice = orderItems %>% count(price)
 
+# Mean Price & Median Price
 meanPrice = mean(orderItems$price)
 medianPrice = median(orderItems$price)
-```
 
-```{r histogram}
+# Histogram of distribution of item prices
+
 ggplot(data = frequencyPrice) + geom_histogram(mapping = aes(x = price), binwidth = 100, na.rm = TRUE) + labs(title = "Histogram of Item Price", x = "Item Price", y = "Frequency")
-```
-The `order_items.csv` dataset, specifically the column that shows prices of items sold is a quantitative data which shows different item prices and their frequency. The histogram shows a distribution that is positively skewed to the right which means that most items are sold at lower prices, but there are some outliers of items that are sold at much higher prices.
 
-This trend is confirmed by the mean and the median price calculation , which is respectively about 120.65 and 74.99. This supports the analysis of the histogram being positively skewed as the mean is higher than the median, because higher item prices increase the average price. 
-
-```{r}
+# Join the csv formatted datasets order_items and products
 productsOrderItems = orderItems %>% inner_join(products, by = "product_id")
 
 corWeightFreightValue = cor.test(productsOrderItems$product_weight_g, productsOrderItems$freight_value, method = "pearson")
 
 corWeightFreightValue$estimate
-```
 
-```{r scatter plot}
+#Scatter plot of freight value vs product weight
 ggplot(data = productsOrderItems) + geom_point(mapping = aes(x = product_weight_g, y = freight_value)) +
   geom_smooth(
     mapping = aes(x = product_weight_g, y = freight_value), method = "lm", na.rm = TRUE) + labs(title = "Scatter Plot of Product Weight vs Freight Value", x = "Product Weight", y = "Freight Value")
 ```
 
-Product weight from `products.csv` and the freight value from `order_items.csv` are analysed together by joining the datasets through column `product_id`which are both quantitative data. The relationship between these two variables is shown through the use of a scatter plot which shows relationship between freight value to product weight. A linear regression line is also added to identify the overall trend of the two variables which is also verified by the Pearson correlation coefficient, which is approximately 0.6104 which shows a moderately strong positive correlation.
+
+# Analysis & Findings
+The `order_items.csv` dataset, specifically the column that shows prices of items sold is a quantitative data which shows different item prices and their frequency. The histogram shows a distribution that is positively skewed to the right which means that most items are sold at lower prices, but there are some outliers of items that are sold at much higher prices.
+
+This trend is confirmed by the mean and the median price calculation , which is respectively about 120.65 and 74.99. This supports the analysis of the histogram being positively skewed as the mean is higher than the median, because higher item prices increase the average price. 
+
+Product weight from product and the freight value from order_items dataset are analysed together by joining the datasets. The relationship between these two variables is shown through the use of a scatter plot which shows relationship between freight value to product weight. A linear regression line is also added to identify the overall trend of the two variables which is also verified by the Pearson correlation coefficient, which is approximately 0.6104 which shows a moderately strong positive correlation.
 
 The scatter plot shows that heavier products generally tend to have higher freight values, shown through the increasing trend of the regression line. However, the data points are not closely aligned with the regression line, meaning that the relationship between weight and freight value is not perfectly linear. 
 
 There are also several outliers, shown by products that have unusually high freight values compared to others with similar weights, suggesting that there are other factors may also affect freight value. The positive correlation means that product weight and freight value tend to increase together, although product weight is not the only factor affecting freight value.
 
+
 #Task 2
 ```{r}
-library(ggplot2)
-library(dplyr)
-library(tidyverse)
-
-
 customers = read.csv("customers.csv")
 orders = read.csv("orders.csv")
 
-orderStatusSummary = orders %>% count(order_status)
-orderStatusSummary
+#Count the number of orders in each order status
+ordersByStatus = orders %>% count(order_status)
 
+#Count the percentage of all orders
 totalOrders = nrow(orders)
+ordersByStatus$percent = (ordersByStatus$n / totalOrders) * 100
 
-orderStatusSummary$percentage = (orderStatusSummary$n / totalOrders)*100
+#Percentage of orders that were not delivered
+orderStatusDelivered = orders %>% filter(order_status == "delivered") %>% count()
+orderStatusNotDelivered = totalOrders - orderStatusDelivered
 
-deliveredOrdersPercent = ((sum(orders$order_status == "delivered"))/totalOrders)*100
+orderStatusNotDeliveredPercent = (orderStatusNotDelivered/totalOrders)*100
 
-notDeliveredOrders = sum(orderStatusSummary$percentage) - deliveredOrdersPercent
+#Bar Chart of Frequency of each order status
+ggplot(data = ordersByStatus) + geom_bar(mapping = aes(x = order_status, y = n), stat = "identity") + scale_y_log10() + labs(title = "Bar Chart of Frequency of different Order Status", x = "Order Status", y = "Frequency")
 
-orderStatusSummary
-deliveredOrdersPercent
-notDeliveredOrders
-```
-This data set shows 
-
-```{r bar chart}
-ggplot(data = orderStatusSummary) +
-  geom_bar(mapping = aes(x = order_status, y = n),
-           stat = "identity") + 
-  labs(
-    title = "Bar Chart of Frequency of Each Order Status",
-    x = "Order Status",
-    y = "Frequency"
-  )
-```
-
-```{r bar chart}
-ggplot(data = orderStatusSummary) +
-  geom_bar(mapping = aes(x = order_status, y = n),
-           stat = "identity") + scale_y_log10() +
-  labs(
-    title = "Bar Chart of Frequency of Each Order Status",
-    x = "Order Status",
-    y = "Frequency"
-  )
-```
-
-```{r bar chart}
-ggplot(data = orderStatusSummary) +
-  geom_bar(mapping = aes(x = order_status, y = percentage),
-           stat = "identity") + 
-  labs(
-    title = "Bar Chart of Percentage of Each Order Status",
-    x = "Order Status",
-    y = "Percentage"
-  )
-```
-
-```{r}
+# Join orders and customers datasets
 customersOrders = orders %>%
   left_join(customers, by = "customer_id")
 
-deliveredByState = customersOrders %>%
-  filter(order_status == "delivered") %>%
-  count(customer_state)
-
-totalOrderByState = customersOrders %>%
-  count(customer_state)
-
-
-deliveredByState$yes_percentage=(deliveredByState$n/totalOrderByState$n)*100
-deliveredByState$no_percentage=100-deliveredByState$yes_percentage
-deliveredByState$no_percentage
-
-stateHighestPercentUndeliveredOrders = notDeliveredByState %>%
-  arrange(desc(percentage)) 
-
-deliveredByState$totalOrders = totalOrderByState$n
-
-stateHighestPercentUndeliveredOrders
-
-
-deliveredByState
-
-ggplot(data = deliveredByState) +
-  geom_bar(mapping = aes(x = customer_state, y = no_percentage),
-           stat = "identity") +
-  labs(
-    title = "Percentage of Orders Not Delivered by Customer State",
-    x = "Customer State",
-    y = "Orders Not Delivered (%)"
-  ) 
-```
-
-```{r bar chart}
-ggplot(data = notDeliveredByState) +
-  geom_bar(mapping = aes(x = customer_state, y = percentage),
-           stat = "identity") +
-  labs(
-    title = "Percentage of Orders Not Delivered by Customer State",
-    x = "Customer State",
-    y = "Orders Not Delivered (%)"
-  ) 
-```
-
-```{r}
-
-```
-Task 3
-```{r}
-library(ggplot2)
-library(tidyverse)
-library(dplyr)
-
-payments = read.csv("payments.csv")
-
-timesPayments = payments %>%
-  count(payment_type)
-
-totalPayments = sum(timesPayments$n)
-
-timesPayments$percent=(timesPayments$n / totalPayments) * 100
-timesPayments
-```
-
-```{r}
-ggplot(data = timesPayments) +
-  geom_bar(mapping = aes(x = payment_type, y = n), stat = "identity") +
-  labs(
-    title = "Bar Chart of Frequency of Each Payment Method",
-    x = "Payment Methods",
-    y = "Frequency"
+# Calculate percentage of orders not delivered in each customer state
+notDeliveredCustomerOrderByState = customersOrders %>%
+  group_by(customer_state) %>%
+  summarise(
+    totalOrders = n(),
+    notDelivered = sum(order_status != "delivered"),
+    percent = (notDelivered / totalOrders) * 100
   )
-```
 
-```{r}
-ggplot(data = timesPayments) +
-  geom_col(mapping = aes(x = payment_type, y = percent), stat = "identity") +
+# Bar chart of percentage of orders not delivered in each state
+ggplot(data = notDeliveredCustomerOrderByState) +
+  geom_bar(mapping = aes(x = customer_state, y = percent),
+           stat = "identity") +
   labs(
-    title = "Bar Chart of Percentage of Each Payment Method",
-    x = "Payment Methods",
+    title = "Percentage of Orders Not Delivered by Customer State",
+    x = "Customer State",
     y = "Percentage (%)"
   )
 ```
+```{r}
+# Count frequency of each order status in state RR
+ordersByStatusRR = customersOrders %>%
+  filter(customer_state == "RR") %>%
+  count(order_status) %>%
+  arrange(desc(n))
+
+# Display the results
+ordersByStatusRR
+
+# Count frequency of each order status in state SP
+ordersByStatusSP = customersOrders %>%
+  filter(customer_state == "SP") %>%
+  count(order_status)  %>%
+  arrange(desc(n))
+
+# Display the results
+ordersByStatusSP
+
+# Count frequency of each order status in SP
+ordersByStatusStates = customersOrders %>%
+  filter(customer_state == "SP") %>%
+  count(customer_state, order_status)
+
+# Bar chart of order status frequency in SP
+ggplot(data = ordersByStatusStates) +
+  geom_bar(mapping = aes(x = order_status, y = n), stat = "identity") + scale_y_log10() +
+  labs(title = "Frequency of Order Status in SP", x = "Order Status", y = "Frequency")
+```
+
+
+# Analysis & Findings
+The dataset contains 99,441 orders with 97.02% of orders being successfully delivered (96,478 orders delivered) and the remaining 2.98%, which is 2,963 orders were not delivered. These include orders that were approved, canceled, created, invoiced, processing, shipped, or unavailable.This was confirmed by the bar chart which shows the significant difference between delivered order status frequency to the other order status. 
+
+Datasets orders and customers are joined to analyse the percentage of orders that were not delivered in each customer state. Based on the bar chart, RR has the highest percentage of undelivered orders at approximately 10.87%, with 5 out of 46 orders not delivered. In contrast, AP has the lowest percentage at approximately 1.47%, with only 1 out of 68 orders not delivered. It is also important to note that SP has the highest number of undelivered orders, with 1,245 orders. However, this does not mean that SP has the highest percentage of undelivered orders, as it also has the largest total number of orders (41,746).
+
+The high percentage of undelivered orders in RR is partly due to its relatively low total number of orders, with only 46 orders recorded. Therefore, even a small number of undelivered orders (5 orders) results in a relatively high percentage of 10.87%.In contrast, SP has a significantly higher number of total orders, with 41,746 orders. Although its percentage of undelivered orders is lower at 2.98%, it has the highest absolute number of undelivered orders, with 1,245 orders.
+
+Based on the bar chart showing the frequency of each order status in SP, the undelivered orders are distributed across several categories. In descending order of frequency, these are shipped, canceled, unavailable, invoiced, and processing. This indicates that the high number of undelivered orders in SP is associated with its considerably larger order volume, rather than an unusually high percentage of undelivered orders. Furthermore, the distribution across different order statuses provides a clearer understanding of the reasons orders have not reached the delivered status.
+
+This shows the importance of comparing both the frequency and percentage of undelivered orders as it provides a clearer analysis. RR has the highest proportion of undelivered orders, whereas SP has the highest number of undelivered orders.
+
+# Task 3
+```{r}
+payments = read.csv("payments.csv")
+
+# Frequency of each payment type
+timesPayments = payments %>% count(payment_type)
+
+# Total payments made
+totalPayments = sum(timesPayments$n)
+
+# Percentage of each payment type
+timesPayments$percent=(timesPayments$n / totalPayments) * 100
+
+head(timesPayments)
+```
 
 ```{r}
+# Bar Chart of different payment type and its Frequency
+ggplot(data = timesPayments) +
+  geom_bar(mapping = aes(x = payment_type, y = n), stat = "identity") +
+  labs(title = "Bar Chart of Frequency of Each Payment Method", x = "Payment Methods", y = "Frequency")
+```
+
+```{r}
+# Bar Chart of different payment type and its Percentage
+ggplot(data = timesPayments) + geom_bar(mapping = aes(x = payment_type, y = percent), stat = "identity") + labs(title = "Bar Chart of Percentage of Each Payment Method", x = "Payment Methods", y = "Percentage (%)")
+```
+
+```{r}
+# Boxplot of different payment type vs payment value
 ggplot(data=payments) + geom_boxplot(mapping = aes(x=payment_type, y=payment_value)) + scale_y_log10()+
   labs(
     title = "Boxplot of Payment Values by Payment Type",
     x = "Payment Methods",
     y = "Payment Value ($)"
   )
-
 ```
 
-#Bonus sellers.csv
-```{r}
-sellers = read.csv("sellers.csv")
 
-sellersByState = sellers %>% count(seller_state)
 
-totalSellers = sum(sellersByState$n)
+# Analysis & Findings
+The payments dataset contains 103,886 payment records across five different payment types. Based on the bar charts, credit card is the most frequently used payment method, accounting for 73.92% (76,795 payments) of all recorded payments. This is followed by boleto, which accounts for 19.04% (19,784 payments), voucher with 5.56% (5,775 payments), and debit card with 1.47% (1,529 payments). Only 3 payments (approximately 0.003%) were recorded as not defined. This shows that credit cards are significantly more popular than other payment methods, representing almost three-quarters of all payment records. In contrast, debit cards and vouchers are used considerably less frequently, while the number of payments with an undefined payment type is negligible.
 
-sellersByStatePercent=(sellersByStaten / totalSellers) * 100
+The boxplot is used to compare payment values across different payment methods, as it shows the IQR, median, and other statistical metrics. Based on the median payment values, credit card has the highest median payment value of approximately 106.87, followed by boleto at 93.89 and debit card at 89.30. In contrast, voucher has the lowest median payment value of approximately 39.28. This suggests that credit card payments are generally associated with larger transaction amounts, whereas voucher payments tend to be associated with smaller transaction amounts. Furthermore, the boxplot shows differences in the distribution of payment values across payment methods. Credit card payments have a higher median value, while voucher payments have a considerably lower median. There are also several outliers, representing transactions with unusually high payment values compared to other transactions using the same payment method.
 
-sellersByState$n
 
-sellersByState$Percent
-
-head(sellersByState, 10)
-```
-
-```{r bar chart}
-ggplot(data = sellersByState) +
-  geom_bar(mapping = aes(x = seller_state, y = n), stat = "identity") +
-  labs(
-    title = "Number of Sellers in Different States",
-    x = "Seller State",
-    y = "Frequency"
-  )
-```
-
-```{r bar chart}
-ggplot(data = sellersByState) +
-  geom_bar(mapping = aes(x = seller_state, y = Percent), stat = "identity") +
-  labs(
-    title = "Percentage of Sellers in Different States",
-    x = "Seller State",
-    y = "Percentage (%)"
-  )
-```
-
-#Bonus geolocation.csv
-```{r}
-geolocation = read.csv("geolocation.csv")
-sellers = read.csv("sellers.csv")
-
-geoAverage = geolocation %>%
-  group_by(geolocation_zip_code_prefix) %>%
-  summarise(
-    avgLatitude = mean(geolocation_lat, na.rm = TRUE),
-    avgLongitude = mean(geolocation_lng, na.rm = TRUE)
-  )
-
-head(geoAverage)
-```
-
-```{r}
-ggplot(data = geoAverage) +
-  geom_point(mapping = aes(x = avgLongitude, y = avgLatitude)) +
-  labs(
-    title = "Geographical Distribution of Zip Code Prefixes",
-    x = "Longitude",
-    y = "Latitude"
-  )
-```
-
-```{r}
-sellersGeo = sellers %>%
-  left_join(
-    geoAverage,
-    by = c("seller_zip_code_prefix" = "geolocation_zip_code_prefix")
-  )
-
-head(sellersGeo)
-```
-
-```{r}
-ggplot(data = sellersGeo) +
-  geom_point(
-    mapping = aes(x = avgLongitude, y = avgLatitude),
-    alpha = 0.5
-  ) +
-  labs(
-    title = "Geographical Distribution of Sellers",
-    x = "Longitude",
-    y = "Latitude"
-  )
-```
+# Appendices
+https://github.com/domijolie/AnalyticsProgrammingFinalAssignment

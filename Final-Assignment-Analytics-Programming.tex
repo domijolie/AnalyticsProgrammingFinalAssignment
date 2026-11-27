@@ -1,0 +1,562 @@
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\documentclass[
+]{article}
+\usepackage{xcolor}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{248,248,248}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.94,0.16,0.16}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\BuiltInTok}[1]{#1}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.64,0.00,0.00}{\textbf{#1}}}
+\newcommand{\ExtensionTok}[1]{#1}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.00,0.00,0.81}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\ImportTok}[1]{#1}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.13,0.29,0.53}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{#1}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textit{#1}}}
+\newcommand{\RegionMarkerTok}[1]{#1}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.81,0.36,0.00}{\textbf{#1}}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.00,0.00,0.00}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.31,0.60,0.02}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{\textbf{\textit{#1}}}}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+% fallback for those not using the hyperref driver hyperxmp:
+\makeatletter
+\@ifundefined{xmpquote}{\newcommand{\xmpquote}[1]{#1}}{}
+\makeatother
+\hypersetup{
+  pdftitle={Final Assignment Analytics Programming},
+  pdfauthor={Dominique Jolie Limanto},
+  hidelinks,
+  pdfcreator={LaTeX via pandoc}}
+
+\title{Final Assignment Analytics Programming}
+\author{Dominique Jolie Limanto}
+\date{2026-11-26}
+
+\begin{document}
+\maketitle
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Import libraries}
+\FunctionTok{library}\NormalTok{(ggplot2)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'ggplot2' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(dplyr)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'dplyr' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## 
+## Attaching package: 'dplyr'
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:stats':
+## 
+##     filter, lag
+\end{verbatim}
+
+\begin{verbatim}
+## The following objects are masked from 'package:base':
+## 
+##     intersect, setdiff, setequal, union
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(tidyverse)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning: package 'tidyr' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: package 'readr' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: package 'purrr' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: package 'lubridate' was built under R version 4.5.2
+\end{verbatim}
+
+\begin{verbatim}
+## -- Attaching core tidyverse packages ------------------------ tidyverse 2.0.0 --
+## v forcats   1.0.1     v stringr   1.5.1
+## v lubridate 1.9.5     v tibble    3.3.0
+## v purrr     1.2.2     v tidyr     1.3.2
+## v readr     2.2.0
+\end{verbatim}
+
+\begin{verbatim}
+## -- Conflicts ------------------------------------------ tidyverse_conflicts() --
+## x dplyr::filter() masks stats::filter()
+## x dplyr::lag()    masks stats::lag()
+## i Use the conflicted package (<http://conflicted.r-lib.org/>) to force all conflicts to become errors
+\end{verbatim}
+
+\section{Task 1}\label{task-1}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Import dataset for Task 1}
+\NormalTok{orderItems }\OtherTok{=} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"order\_items.csv"}\NormalTok{)}
+\NormalTok{products }\OtherTok{=} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"products.csv"}\NormalTok{)}
+
+\CommentTok{\# Frequency of each price for items}
+\NormalTok{frequencyPrice }\OtherTok{=}\NormalTok{ orderItems }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{count}\NormalTok{(price)}
+
+\CommentTok{\# Mean Price \& Median Price}
+\NormalTok{meanPrice }\OtherTok{=} \FunctionTok{mean}\NormalTok{(orderItems}\SpecialCharTok{$}\NormalTok{price)}
+\NormalTok{medianPrice }\OtherTok{=} \FunctionTok{median}\NormalTok{(orderItems}\SpecialCharTok{$}\NormalTok{price)}
+
+\CommentTok{\# Histogram of distribution of item prices}
+
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ frequencyPrice) }\SpecialCharTok{+} \FunctionTok{geom\_histogram}\NormalTok{(}\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ price), }\AttributeTok{binwidth =} \DecValTok{100}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Histogram of Item Price"}\NormalTok{, }\AttributeTok{x =} \StringTok{"Item Price"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Frequency"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Final-Assignment-Analytics-Programming_files/figure-latex/unnamed-chunk-2-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Join the csv formatted datasets order\_items and products}
+\NormalTok{productsOrderItems }\OtherTok{=}\NormalTok{ orderItems }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{inner\_join}\NormalTok{(products, }\AttributeTok{by =} \StringTok{"product\_id"}\NormalTok{)}
+
+\NormalTok{corWeightFreightValue }\OtherTok{=} \FunctionTok{cor.test}\NormalTok{(productsOrderItems}\SpecialCharTok{$}\NormalTok{product\_weight\_g, productsOrderItems}\SpecialCharTok{$}\NormalTok{freight\_value, }\AttributeTok{method =} \StringTok{"pearson"}\NormalTok{)}
+
+\NormalTok{corWeightFreightValue}\SpecialCharTok{$}\NormalTok{estimate}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##       cor 
+## 0.6104202
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#Scatter plot of freight value vs product weight}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ productsOrderItems) }\SpecialCharTok{+} \FunctionTok{geom\_point}\NormalTok{(}\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ product\_weight\_g, }\AttributeTok{y =}\NormalTok{ freight\_value)) }\SpecialCharTok{+}
+  \FunctionTok{geom\_smooth}\NormalTok{(}
+    \AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ product\_weight\_g, }\AttributeTok{y =}\NormalTok{ freight\_value), }\AttributeTok{method =} \StringTok{"lm"}\NormalTok{, }\AttributeTok{na.rm =} \ConstantTok{TRUE}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Scatter Plot of Product Weight vs Freight Value"}\NormalTok{, }\AttributeTok{x =} \StringTok{"Product Weight"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Freight Value"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## `geom_smooth()` using formula = 'y ~ x'
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 18 rows containing missing values or values outside the scale range
+## (`geom_point()`).
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Final-Assignment-Analytics-Programming_files/figure-latex/unnamed-chunk-2-2.pdf}}
+
+\section{Analysis \& Findings}\label{analysis-findings}
+
+The \texttt{order\_items.csv} dataset, specifically the column that
+shows prices of items sold is a quantitative data which shows different
+item prices and their frequency. The histogram shows a distribution that
+is positively skewed to the right which means that most items are sold
+at lower prices, but there are some outliers of items that are sold at
+much higher prices.
+
+This trend is confirmed by the mean and the median price calculation ,
+which is respectively about 120.65 and 74.99. This supports the analysis
+of the histogram being positively skewed as the mean is higher than the
+median, because higher item prices increase the average price.
+
+Product weight from product and the freight value from order\_items
+dataset are analysed together by joining the datasets. The relationship
+between these two variables is shown through the use of a scatter plot
+which shows relationship between freight value to product weight. A
+linear regression line is also added to identify the overall trend of
+the two variables which is also verified by the Pearson correlation
+coefficient, which is approximately 0.6104 which shows a moderately
+strong positive correlation.
+
+The scatter plot shows that heavier products generally tend to have
+higher freight values, shown through the increasing trend of the
+regression line. However, the data points are not closely aligned with
+the regression line, meaning that the relationship between weight and
+freight value is not perfectly linear.
+
+There are also several outliers, shown by products that have unusually
+high freight values compared to others with similar weights, suggesting
+that there are other factors may also affect freight value. The positive
+correlation means that product weight and freight value tend to increase
+together, although product weight is not the only factor affecting
+freight value.
+
+\#Task 2
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{customers }\OtherTok{=} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"customers.csv"}\NormalTok{)}
+\NormalTok{orders }\OtherTok{=} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"orders.csv"}\NormalTok{)}
+
+\CommentTok{\#Count the number of orders in each order status}
+\NormalTok{ordersByStatus }\OtherTok{=}\NormalTok{ orders }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{count}\NormalTok{(order\_status)}
+
+\CommentTok{\#Count the percentage of all orders}
+\NormalTok{totalOrders }\OtherTok{=} \FunctionTok{nrow}\NormalTok{(orders)}
+\NormalTok{ordersByStatus}\SpecialCharTok{$}\NormalTok{percent }\OtherTok{=}\NormalTok{ (ordersByStatus}\SpecialCharTok{$}\NormalTok{n }\SpecialCharTok{/}\NormalTok{ totalOrders) }\SpecialCharTok{*} \DecValTok{100}
+
+\CommentTok{\#Percentage of orders that were not delivered}
+\NormalTok{orderStatusDelivered }\OtherTok{=}\NormalTok{ orders }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{filter}\NormalTok{(order\_status }\SpecialCharTok{==} \StringTok{"delivered"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{count}\NormalTok{()}
+\NormalTok{orderStatusNotDelivered }\OtherTok{=}\NormalTok{ totalOrders }\SpecialCharTok{{-}}\NormalTok{ orderStatusDelivered}
+
+\NormalTok{orderStatusNotDeliveredPercent }\OtherTok{=}\NormalTok{ (orderStatusNotDelivered}\SpecialCharTok{/}\NormalTok{totalOrders)}\SpecialCharTok{*}\DecValTok{100}
+
+\CommentTok{\#Bar Chart of Frequency of each order status}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ ordersByStatus) }\SpecialCharTok{+} \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ order\_status, }\AttributeTok{y =}\NormalTok{ n), }\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{scale\_y\_log10}\NormalTok{() }\SpecialCharTok{+} \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Bar Chart of Frequency of different Order Status"}\NormalTok{, }\AttributeTok{x =} \StringTok{"Order Status"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Frequency"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Final-Assignment-Analytics-Programming_files/figure-latex/unnamed-chunk-3-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Join orders and customers datasets}
+\NormalTok{customersOrders }\OtherTok{=}\NormalTok{ orders }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{left\_join}\NormalTok{(customers, }\AttributeTok{by =} \StringTok{"customer\_id"}\NormalTok{)}
+
+\CommentTok{\# Calculate percentage of orders not delivered in each customer state}
+\NormalTok{notDeliveredCustomerOrderByState }\OtherTok{=}\NormalTok{ customersOrders }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{group\_by}\NormalTok{(customer\_state) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{summarise}\NormalTok{(}
+    \AttributeTok{totalOrders =} \FunctionTok{n}\NormalTok{(),}
+    \AttributeTok{notDelivered =} \FunctionTok{sum}\NormalTok{(order\_status }\SpecialCharTok{!=} \StringTok{"delivered"}\NormalTok{),}
+    \AttributeTok{percent =}\NormalTok{ (notDelivered }\SpecialCharTok{/}\NormalTok{ totalOrders) }\SpecialCharTok{*} \DecValTok{100}
+\NormalTok{  )}
+
+\CommentTok{\# Bar chart of percentage of orders not delivered in each state}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ notDeliveredCustomerOrderByState) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ customer\_state, }\AttributeTok{y =}\NormalTok{ percent),}
+           \AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Percentage of Orders Not Delivered by Customer State"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Customer State"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Percentage (\%)"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Final-Assignment-Analytics-Programming_files/figure-latex/unnamed-chunk-3-2.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Count frequency of each order status in state RR}
+\NormalTok{ordersByStatusRR }\OtherTok{=}\NormalTok{ customersOrders }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(customer\_state }\SpecialCharTok{==} \StringTok{"RR"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(order\_status) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(n))}
+
+\CommentTok{\# Display the results}
+\NormalTok{ordersByStatusRR}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   order_status  n
+## 1    delivered 41
+## 2      shipped  4
+## 3     canceled  1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Count frequency of each order status in state SP}
+\NormalTok{ordersByStatusSP }\OtherTok{=}\NormalTok{ customersOrders }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(customer\_state }\SpecialCharTok{==} \StringTok{"SP"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(order\_status)  }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{arrange}\NormalTok{(}\FunctionTok{desc}\NormalTok{(n))}
+
+\CommentTok{\# Display the results}
+\NormalTok{ordersByStatusSP}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   order_status     n
+## 1    delivered 40501
+## 2      shipped   328
+## 3     canceled   327
+## 4  unavailable   292
+## 5     invoiced   160
+## 6   processing   136
+## 7     approved     1
+## 8      created     1
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Count frequency of each order status in SP}
+\NormalTok{ordersByStatusStates }\OtherTok{=}\NormalTok{ customersOrders }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{filter}\NormalTok{(customer\_state }\SpecialCharTok{==} \StringTok{"SP"}\NormalTok{) }\SpecialCharTok{\%\textgreater{}\%}
+  \FunctionTok{count}\NormalTok{(customer\_state, order\_status)}
+
+\CommentTok{\# Bar chart of order status frequency in SP}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ ordersByStatusStates) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ order\_status, }\AttributeTok{y =}\NormalTok{ n), }\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{scale\_y\_log10}\NormalTok{() }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Frequency of Order Status in SP"}\NormalTok{, }\AttributeTok{x =} \StringTok{"Order Status"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Frequency"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Final-Assignment-Analytics-Programming_files/figure-latex/unnamed-chunk-4-1.pdf}}
+
+\section{Analysis \& Findings}\label{analysis-findings-1}
+
+The dataset contains 99,441 orders with 97.02\% of orders being
+successfully delivered (96,478 orders delivered) and the remaining
+2.98\%, which is 2,963 orders were not delivered. These include orders
+that were approved, canceled, created, invoiced, processing, shipped, or
+unavailable.This was confirmed by the bar chart which shows the
+significant difference between delivered order status frequency to the
+other order status.
+
+Datasets orders and customers are joined to analyse the percentage of
+orders that were not delivered in each customer state. Based on the bar
+chart, RR has the highest percentage of undelivered orders at
+approximately 10.87\%, with 5 out of 46 orders not delivered. In
+contrast, AP has the lowest percentage at approximately 1.47\%, with
+only 1 out of 68 orders not delivered. It is also important to note that
+SP has the highest number of undelivered orders, with 1,245 orders.
+However, this does not mean that SP has the highest percentage of
+undelivered orders, as it also has the largest total number of orders
+(41,746).
+
+The high percentage of undelivered orders in RR is partly due to its
+relatively low total number of orders, with only 46 orders recorded.
+Therefore, even a small number of undelivered orders (5 orders) results
+in a relatively high percentage of 10.87\%.In contrast, SP has a
+significantly higher number of total orders, with 41,746 orders.
+Although its percentage of undelivered orders is lower at 2.98\%, it has
+the highest absolute number of undelivered orders, with 1,245 orders.
+
+Based on the bar chart showing the frequency of each order status in SP,
+the undelivered orders are distributed across several categories. In
+descending order of frequency, these are shipped, canceled, unavailable,
+invoiced, and processing. This indicates that the high number of
+undelivered orders in SP is associated with its considerably larger
+order volume, rather than an unusually high percentage of undelivered
+orders. Furthermore, the distribution across different order statuses
+provides a clearer understanding of the reasons orders have not reached
+the delivered status.
+
+This shows the importance of comparing both the frequency and percentage
+of undelivered orders as it provides a clearer analysis. RR has the
+highest proportion of undelivered orders, whereas SP has the highest
+number of undelivered orders.
+
+\#Task 3
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{payments }\OtherTok{=} \FunctionTok{read.csv}\NormalTok{(}\StringTok{"payments.csv"}\NormalTok{)}
+
+\CommentTok{\# Frequency of each payment type}
+\NormalTok{timesPayments }\OtherTok{=}\NormalTok{ payments }\SpecialCharTok{\%\textgreater{}\%} \FunctionTok{count}\NormalTok{(payment\_type)}
+
+\CommentTok{\# Total payments made}
+\NormalTok{totalPayments }\OtherTok{=} \FunctionTok{sum}\NormalTok{(timesPayments}\SpecialCharTok{$}\NormalTok{n)}
+
+\CommentTok{\# Percentage of each payment type}
+\NormalTok{timesPayments}\SpecialCharTok{$}\NormalTok{percent}\OtherTok{=}\NormalTok{(timesPayments}\SpecialCharTok{$}\NormalTok{n }\SpecialCharTok{/}\NormalTok{ totalPayments) }\SpecialCharTok{*} \DecValTok{100}
+
+\FunctionTok{head}\NormalTok{(timesPayments)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+##   payment_type     n      percent
+## 1       boleto 19784 19.043952024
+## 2  credit_card 76795 73.922376451
+## 3   debit_card  1529  1.471805633
+## 4  not_defined     3  0.002887781
+## 5      voucher  5775  5.558978111
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Bar Chart of different payment type and its Frequency}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ timesPayments) }\SpecialCharTok{+}
+  \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ payment\_type, }\AttributeTok{y =}\NormalTok{ n), }\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Bar Chart of Frequency of Each Payment Method"}\NormalTok{, }\AttributeTok{x =} \StringTok{"Payment Methods"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Frequency"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Final-Assignment-Analytics-Programming_files/figure-latex/unnamed-chunk-6-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Bar Chart of different payment type and its Percentage}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data =}\NormalTok{ timesPayments) }\SpecialCharTok{+} \FunctionTok{geom\_bar}\NormalTok{(}\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x =}\NormalTok{ payment\_type, }\AttributeTok{y =}\NormalTok{ percent), }\AttributeTok{stat =} \StringTok{"identity"}\NormalTok{) }\SpecialCharTok{+} \FunctionTok{labs}\NormalTok{(}\AttributeTok{title =} \StringTok{"Bar Chart of Percentage of Each Payment Method"}\NormalTok{, }\AttributeTok{x =} \StringTok{"Payment Methods"}\NormalTok{, }\AttributeTok{y =} \StringTok{"Percentage (\%)"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Final-Assignment-Analytics-Programming_files/figure-latex/unnamed-chunk-7-1.pdf}}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Boxplot of different payment type vs payment value}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data=}\NormalTok{payments) }\SpecialCharTok{+} \FunctionTok{geom\_boxplot}\NormalTok{(}\AttributeTok{mapping =} \FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{payment\_type, }\AttributeTok{y=}\NormalTok{payment\_value)) }\SpecialCharTok{+} \FunctionTok{scale\_y\_log10}\NormalTok{()}\SpecialCharTok{+}
+  \FunctionTok{labs}\NormalTok{(}
+    \AttributeTok{title =} \StringTok{"Boxplot of Payment Values by Payment Type"}\NormalTok{,}
+    \AttributeTok{x =} \StringTok{"Payment Methods"}\NormalTok{,}
+    \AttributeTok{y =} \StringTok{"Payment Value ($)"}
+\NormalTok{  )}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+## Warning in scale_y_log10(): log-10 transformation introduced infinite values.
+\end{verbatim}
+
+\begin{verbatim}
+## Warning: Removed 9 rows containing non-finite outside the scale range
+## (`stat_boxplot()`).
+\end{verbatim}
+
+\pandocbounded{\includegraphics[keepaspectratio]{Final-Assignment-Analytics-Programming_files/figure-latex/unnamed-chunk-8-1.pdf}}
+\# Analysis \& Findings The payments.csv dataset contains 103,886
+payment records across five different payment types. The frequency and
+percentage of each payment method were calculated to identify the most
+and least frequently used payment methods. Based on the bar charts,
+credit card is the most frequently used payment method, accounting for
+73.92\% (76,795 payments) of all recorded payments. This is followed by
+boleto, which accounts for 19.04\% (19,784 payments), voucher with
+5.56\% (5,775 payments), and debit card with 1.47\% (1,529 payments).
+Only 3 payments (approximately 0.003\%) were recorded as not defined.
+
+This shows that credit cards are significantly more popular than other
+payment methods, representing almost three-quarters of all payment
+records. In contrast, debit cards and vouchers are used considerably
+less frequently, while the number of payments with an undefined payment
+type is negligible.
+
+The boxplot is used to compare payment values across different payment
+methods. Based on the median payment values, credit card has the highest
+median payment value of approximately R\$106.87, followed by boleto at
+R\$93.89 and debit card at R\$89.30. In contrast, voucher has the lowest
+median payment value of approximately R\$39.28. This suggests that
+credit card payments are generally associated with larger transaction
+amounts, whereas voucher payments tend to be associated with smaller
+transaction amounts.
+
+Furthermore, the boxplot shows differences in the distribution of
+payment values across payment methods. Credit card payments have a
+higher median value, while voucher payments have a considerably lower
+median. There are also several outliers, representing transactions with
+unusually high payment values compared to other transactions using the
+same payment method.
+
+Overall, the results show that credit cards are both the most frequently
+used payment method and the payment method with the highest median
+transaction value. In contrast, vouchers have a considerably lower
+median payment value. This demonstrates that payment methods differ not
+only in their popularity but also in the typical transaction amounts
+associated with them.
+
+\subsubsection{Appendices}\label{appendices}
+
+\url{https://github.com/domijolie/AnalyticsProgrammingFinalAssignment}
+
+\end{document}
